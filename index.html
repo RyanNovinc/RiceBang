@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rice Bang 饭当当 — Chinese Fine Dining · Belconnen</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --red: #C0392B;
+    --gold: #C9A84C;
+    --dark: #0f0a05;
+    --charcoal: #1c1410;
+    --cream: #FAF6EF;
+    --warm-white: #F5EFE6;
+    --text: #1c1410;
+    --muted: #7a6a55;
+    --border: rgba(201,168,76,0.2);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); font-weight: 300; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15,10,5,0.97); backdrop-filter: blur(10px);
+    padding: 0 2.5rem; display: flex; align-items: center; justify-content: space-between;
+    height: 64px; border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+  .nav-logo { 
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .nav-logo-cn { font-family: 'Noto Serif SC', serif; font-size: 1.1rem; color: var(--red); letter-spacing: 0.1em; }
+  .nav-logo-en { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--gold); letter-spacing: 0.08em; font-weight: 600; }
+  .nav-divider { width: 1px; height: 20px; background: rgba(201,168,76,0.3); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a, .nav-links button { 
+    color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.8rem; 
+    font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; 
+    transition: color 0.2s; background: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; padding: 0;
+  }
+  .nav-links a:hover, .nav-links button:hover { color: var(--gold); }
+  .nav-cta { 
+    background: var(--red) !important; color: white !important; 
+    padding: 0.5rem 1.25rem !important; border-radius: 2px !important;
+    font-size: 0.8rem !important;
+  }
+  .nav-cta:hover { background: #a93226 !important; color: white !important; }
+
+  /* HERO */
+  .hero {
+    background: var(--dark);
+    background-image: url('YOUR_IMAGE_URL_HERE');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 8rem 2rem 5rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(10,6,2,0.55) 0%, rgba(10,6,2,0.75) 60%, rgba(10,6,2,0.9) 100%);
+  }
+  .hero-badge {
+    position: relative; font-family: 'DM Sans', sans-serif; font-size: 0.7rem;
+    letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.4); padding: 0.4rem 1.2rem;
+    margin-bottom: 1.5rem; display: inline-block;
+  }
+  .hero-cn { 
+    font-family: 'Noto Serif SC', serif; font-size: clamp(2.5rem,7vw,5rem); 
+    color: var(--red); letter-spacing: 0.3em; line-height: 1; 
+    margin-bottom: 0.5rem; opacity: 0.95; position: relative; 
+  }
+  .hero-name { 
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(4rem,10vw,8rem); 
+    color: white; letter-spacing: 0.02em; line-height: 0.9; 
+    margin-bottom: 1rem; position: relative; font-weight: 700;
+  }
+  .hero-name span { color: var(--gold); }
+  .hero-sub { 
+    font-family: 'Cormorant Garamond', serif; font-style: italic; 
+    font-size: clamp(1rem,2.5vw,1.3rem); color: rgba(255,255,255,0.5); 
+    letter-spacing: 0.1em; margin-bottom: 3rem; position: relative; 
+  }
+  .hero-divider { 
+    width: 80px; height: 1px; 
+    background: linear-gradient(to right, transparent, var(--gold), transparent); 
+    margin: 0 auto 2.5rem; position: relative; 
+  }
+  .hero-details { 
+    display: flex; gap: 3rem; margin-bottom: 3rem; 
+    flex-wrap: wrap; justify-content: center; position: relative; 
+  }
+  .hero-detail { color: rgba(255,255,255,0.45); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; }
+  .hero-detail span { 
+    display: block; color: rgba(255,255,255,0.85); font-size: 0.95rem; 
+    text-transform: none; letter-spacing: 0.02em; margin-top: 0.3rem; font-weight: 400; 
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; position: relative; }
+  .btn-primary { 
+    background: var(--red); color: white; padding: 1rem 2.5rem; 
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px; transition: all 0.2s; display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { background: #a93226; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(192,57,43,0.35); }
+  .btn-secondary { 
+    background: transparent; color: rgba(255,255,255,0.8); border: 1px solid rgba(255,255,255,0.25); 
+    padding: 1rem 2.5rem; font-size: 0.85rem; font-weight: 400; letter-spacing: 0.1em; 
+    text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.2s; 
+    display: inline-block; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    background: none;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* CALL BANNER */
+  .call-banner { 
+    background: var(--red); padding: 1.25rem 2rem; 
+    display: flex; align-items: center; justify-content: center; gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .call-banner p { color: rgba(255,255,255,0.85); font-size: 0.9rem; }
+  .call-banner a { 
+    color: white; font-weight: 600; font-size: 1rem; text-decoration: none;
+    background: rgba(255,255,255,0.15); padding: 0.5rem 1.5rem; border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .call-banner a:hover { background: rgba(255,255,255,0.25); }
+
+  /* QUOTE */
+  .quote-strip {
+    background: var(--charcoal); padding: 2.5rem 2rem; text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .quote-strip blockquote {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: clamp(1.1rem,2.5vw,1.4rem); color: rgba(255,255,255,0.7);
+    max-width: 600px; margin: 0 auto 0.75rem; line-height: 1.7;
+  }
+  .quote-strip cite { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+
+  /* HIGHLIGHTS */
+  .highlights { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .highlights-grid { 
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+    gap: 1px; background: var(--border); border: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+  .highlight-item { 
+    background: var(--cream); padding: 2rem 1.5rem; text-align: center;
+  }
+  .highlight-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .highlight-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
+  .highlight-text { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* SECTIONS */
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .section-label { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--red); font-weight: 500; margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,4vw,2.8rem); color: var(--text); margin-bottom: 1rem; font-weight: 600; }
+  .section-divider { width: 50px; height: 2px; background: var(--gold); margin: 0 auto; }
+
+  /* MENU */
+  .menu-section { background: var(--charcoal); padding: 5rem 2rem; }
+  .menu-inner { max-width: 1100px; margin: 0 auto; }
+  .menu-section .section-title { color: white; }
+  .menu-section .section-label { color: rgba(201,168,76,0.8); }
+  .menu-section .section-divider { background: var(--red); }
+  .menu-categories { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-bottom: 3rem; }
+  .cat-btn { 
+    background: transparent; border: 1px solid rgba(201,168,76,0.25); 
+    color: rgba(255,255,255,0.5); padding: 0.35rem 0.9rem; font-size: 0.75rem; 
+    letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border-radius: 2px; 
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif; 
+  }
+  .cat-btn:hover, .cat-btn.active { background: var(--red); border-color: var(--red); color: white; }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1px; background: rgba(255,255,255,0.04); }
+  .menu-item { 
+    background: rgba(255,255,255,0.02); padding: 0.85rem 1.25rem; 
+    display: flex; justify-content: space-between; align-items: start; 
+    gap: 1rem; transition: background 0.15s; 
+  }
+  .menu-item:hover { background: rgba(255,255,255,0.05); }
+  .menu-item-name { color: rgba(255,255,255,0.8); font-size: 0.88rem; font-weight: 400; flex: 1; line-height: 1.4; }
+  .menu-item-tags { display: flex; gap: 0.3rem; margin-top: 0.2rem; flex-wrap: wrap; }
+  .tag { font-size: 0.65rem; letter-spacing: 0.06em; padding: 0.1rem 0.4rem; border-radius: 2px; }
+  .tag-gf { background: rgba(46,125,50,0.25); color: #81c784; }
+  .tag-v { background: rgba(46,125,50,0.2); color: #a5d6a7; }
+  .tag-spicy { background: rgba(192,57,43,0.25); color: #ef9a9a; }
+  .menu-item-price { color: var(--gold); font-weight: 500; font-size: 0.88rem; white-space: nowrap; font-family: 'Cormorant Garamond', serif; font-size: 1rem; }
+  .menu-category-heading { 
+    grid-column: 1 / -1; padding: 1.5rem 1.25rem 0.5rem; 
+    font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600;
+    color: var(--gold); border-top: 1px solid rgba(201,168,76,0.15); letter-spacing: 0.05em; 
+  }
+
+  /* INFO */
+  .info-strip { background: var(--warm-white); border-top: 3px solid var(--gold); padding: 4rem 2rem; }
+  .info-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; text-align: center; }
+  .info-item h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--red); margin-bottom: 0.5rem; letter-spacing: 0.05em; font-weight: 600; }
+  .info-item p { color: var(--muted); font-size: 0.875rem; line-height: 1.7; }
+
+  /* FOOTER */
+  footer { background: var(--dark); padding: 2rem; text-align: center; color: rgba(255,255,255,0.25); font-size: 0.78rem; letter-spacing: 0.05em; }
+  footer span { color: var(--gold); }
+
+  /* REVIEWS */
+  .reviews-section { background: var(--cream); padding: 5rem 2rem; border-top: 1px solid var(--border); }
+  .reviews-inner { max-width: 1100px; margin: 0 auto; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .review-card { background: white; border-radius: 2px; padding: 1.75rem; border: 1px solid var(--border); }
+  .review-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.75rem; }
+  .review-text { color: var(--muted); font-size: 0.875rem; line-height: 1.7; margin-bottom: 1.25rem; font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1rem; }
+  .review-author { font-weight: 500; font-size: 0.82rem; color: var(--text); }
+  .review-source { font-size: 0.72rem; color: var(--muted); margin-top: 0.15rem; }
+
+  .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: none; }
+  #menu { scroll-margin-top: 64px; }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero-details { gap: 1.5rem; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .call-banner { gap: 1rem; text-align: center; }
+    .hero { background-size: cover; background-position: center top; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-cn">饭当当</span>
+    <div class="nav-divider"></div>
+    <span class="nav-logo-en">Rice Bang</span>
+  </div>
+  <ul class="nav-links">
+    <li><button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Menu</button></li>
+    <li><button onclick="document.getElementById('info').scrollIntoView({behavior:'smooth'})">Find Us</button></li>
+    <li><a href="tel:0452688211" class="nav-cta">📞 Call to Order</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">Chinese Fine Dining · Belconnen</div>
+  <div class="hero-cn">饭当当</div>
+  <h1 class="hero-name">Rice <span>Bang</span></h1>
+  <p class="hero-sub">Authentic Chinese cuisine · Belconnen, Canberra</p>
+  <div class="hero-divider"></div>
+  <div class="hero-details">
+    <div class="hero-detail">Phone<span>0452 688 211</span></div>
+    <div class="hero-detail">Location<span>48 Weedon Cl, Belconnen</span></div>
+    <div class="hero-detail">Gluten Free<span>Options Available</span></div>
+  </div>
+  <div class="hero-cta">
+    <a href="tel:0452688211" class="btn-primary">📞 Call to Order</a>
+    <button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})" class="btn-secondary">View Menu</button>
+  </div>
+</section>
+
+<div class="call-banner">
+  <p>Dine in, takeaway & delivery available</p>
+  <a href="tel:0452688211">📞 0452 688 211</a>
+</div>
+
+<div class="quote-strip">
+  <blockquote>"Delightful Chinese fine dining in the heart of Belconnen."</blockquote>
+  <cite>— Google Reviews · 4.6 ★★★★★</cite>
+</div>
+
+<section style="padding: 5rem 2rem; max-width: 1100px; margin: 0 auto;">
+  <div class="section-header fade-up">
+    <p class="section-label">Why Rice Bang</p>
+    <h2 class="section-title">A cut above the rest</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="highlights-grid fade-up">
+    <div class="highlight-item">
+      <div class="highlight-icon">🌾</div>
+      <div class="highlight-title">Gluten Free Options</div>
+      <div class="highlight-text">Many dishes available gluten free — just ask</div>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-icon">🥢</div>
+      <div class="highlight-title">Authentic Chinese</div>
+      <div class="highlight-text">Classic dishes done with care and quality ingredients</div>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-icon">🛵</div>
+      <div class="highlight-title">Delivery & Takeaway</div>
+      <div class="highlight-text">Order collection or delivery — your choice</div>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-icon">⭐</div>
+      <div class="highlight-title">4.6 Stars on Google</div>
+      <div class="highlight-text">Consistently loved by the Belconnen community</div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="menu-inner">
+    <div class="section-header fade-up">
+      <p class="section-label">Our Menu</p>
+      <h2 class="section-title">What We Serve</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="menu-categories" id="catFilter">
+      <button class="cat-btn active" data-cat="all">All</button>
+      <button class="cat-btn" data-cat="entree">Entrée</button>
+      <button class="cat-btn" data-cat="soup">Soup</button>
+      <button class="cat-btn" data-cat="noodlesoup">Noodle Soup</button>
+      <button class="cat-btn" data-cat="chicken">Chicken</button>
+      <button class="cat-btn" data-cat="beef">Beef</button>
+      <button class="cat-btn" data-cat="seafood">Seafood</button>
+      <button class="cat-btn" data-cat="noodle">Noodles</button>
+      <button class="cat-btn" data-cat="chowmein">Chow Mein</button>
+      <button class="cat-btn" data-cat="rice">Rice</button>
+      <button class="cat-btn" data-cat="laksa">Laksa</button>
+      <button class="cat-btn" data-cat="dumplings">Dumplings</button>
+      <button class="cat-btn" data-cat="veg">Vegetables</button>
+      <button class="cat-btn" data-cat="special">Chef's Special</button>
+      <button class="cat-btn" data-cat="drinks">Drinks</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<section class="reviews-section">
+  <div class="reviews-inner">
+    <div class="section-header fade-up">
+      <p class="section-label">What People Say</p>
+      <h2 class="section-title">Loved by Belconnen</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Great food and great service. Always consistent and delicious. One of the best Chinese restaurants in Canberra."</p>
+        <div class="review-author">Google Reviewer</div>
+        <div class="review-source">via Google</div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Excellent Chinese food. The gluten free options are amazing — so much variety. We come here every week."</p>
+        <div class="review-author">Google Reviewer</div>
+        <div class="review-source">via Google</div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best Chinese in Belconnen. The Hainan chicken and laksa are outstanding. Highly recommend."</p>
+        <div class="review-author">Google Reviewer</div>
+        <div class="review-source">via Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="info-strip" id="info">
+  <div class="info-grid">
+    <div class="info-item fade-up"><h3>Location</h3><p>48 Weedon Cl<br>Belconnen ACT 2617</p></div>
+    <div class="info-item fade-up"><h3>Phone</h3><p>0452 688 211<br>Dine in & Takeaway</p></div>
+    <div class="info-item fade-up"><h3>Hours</h3><p>Tue–Sun: 11:30am–2:30pm<br>&amp; 5pm–9:30pm<br>Mon: Closed</p></div>
+    <div class="info-item fade-up"><h3>Delivery</h3><p>Order collection<br>or delivery available</p></div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 <span>Rice Bang 饭当当</span> · 48 Weedon Cl, Belconnen ACT 2617 · 0452 688 211</p>
+</footer>
+
+<script>
+const menuData = [
+  { cat: 'soup', heading: 'Soup', items: [
+    { name: 'Chicken Sweet Corn Soup', price: '$7.80' },
+    { name: 'Short Soup', price: '$8.80' },
+    { name: 'Noodle Soup', price: '$6.80' },
+  ]},
+  { cat: 'entree', heading: 'Entrée', items: [
+    { name: 'Vegetarian Spring Rolls', note: '2 pieces', price: '$6.80', tags: ['v'] },
+    { name: 'Curry Puffs', note: '6 pieces', price: '$7.80' },
+    { name: 'Fried Dim Sim', note: '2 pieces', price: '$6.80' },
+    { name: 'Spring Rolls', note: '2 pieces', price: '$6.80' },
+    { name: 'Steamed Dim Sim', note: '4 pieces', price: '$9.80' },
+    { name: 'Prawn Toast', note: '2 pieces', price: '$9.80' },
+  ]},
+  { cat: 'chicken', heading: 'Chicken', items: [
+    { name: 'Crispy Chicken With Bone', price: '$21.80' },
+    { name: 'Boneless Chicken With Honey Sauce', price: '$21.80' },
+    { name: 'Shan Tung Chicken', price: '$21.80', tags: ['spicy'] },
+    { name: 'Chicken With Walnuts', price: '$21.80', tags: ['gf'] },
+    { name: 'Szechuan Chicken', price: '$21.80', tags: ['gf', 'spicy'] },
+    { name: 'Black Pepper Garlic Chicken', price: '$21.80', tags: ['gf'] },
+    { name: 'Hunan Chilli Chicken', price: '$21.80', tags: ['spicy'] },
+    { name: 'Chicken With Cashew Nuts', price: '$21.80', tags: ['gf'] },
+    { name: 'Garlic Chicken', price: '$21.80', tags: ['gf'] },
+    { name: 'Chicken With Black Bean Sauce', price: '$21.80', tags: ['gfo'] },
+    { name: 'Satay Chicken', price: '$21.80', tags: ['spicy'] },
+  ]},
+  { cat: 'beef', heading: 'Beef', items: [
+    { name: 'Szechuan Chilli Beef', price: '$22.80', tags: ['gf', 'spicy'] },
+    { name: 'Beef With Cashew Nuts', price: '$22.80', tags: ['gfo'] },
+    { name: 'Beef With Ginger & Shallots', price: '$22.80', tags: ['gfo'] },
+    { name: 'Beef With Black Bean Sauce', price: '$22.80', tags: ['gfo'] },
+    { name: 'Dry Shredded Chilli Beef', price: '$22.80', tags: ['gf', 'spicy'] },
+    { name: 'Satay Beef', price: '$22.80', tags: ['spicy'] },
+    { name: 'Garlic Beef', price: '$22.80', tags: ['gfo'] },
+    { name: 'Hunan Chili Beef', price: '$22.80', tags: ['spicy'] },
+    { name: 'Mongolian Beef', price: '$22.80' },
+    { name: 'Beef With Walnuts', price: '$22.80', tags: ['gfo'] },
+  ]},
+  { cat: 'seafood', heading: 'Seafood', items: [
+    { name: 'King Prawns With Ginger And Shallots', price: '$24.80', tags: ['gf'] },
+    { name: 'King Honey Prawns', price: '$24.80' },
+    { name: 'King Prawns With Walnuts', price: '$24.80', tags: ['gf'] },
+    { name: 'King Garlic Prawns', price: '$24.80', tags: ['gf'] },
+    { name: 'Sweet & Sour Fish', price: '$23.80' },
+    { name: 'Seafood With Ginger And Shallots', price: '$24.80', tags: ['gf'] },
+    { name: 'Salt And Pepper King Prawns', price: '$24.80', tags: ['spicy'] },
+    { name: 'Fish With Snow Peas', price: '$23.80', tags: ['gf'] },
+    { name: 'Salt And Pepper Squid', price: '$23.80', tags: ['spicy'] },
+    { name: 'King Prawns With Cashew Nuts', price: '$24.80', tags: ['gf'] },
+    { name: 'Stir-Fried Fish Fillet With Ginger & Shallot', price: '$23.80', tags: ['gf'] },
+    { name: 'Fish With Black Bean Sauce', price: '$23.80', tags: ['gfo'] },
+  ]},
+  { cat: 'noodle', heading: 'Noodles', items: [
+    { name: 'Char Kway Teow', price: '$21.80', tags: ['spicy', 'gfo'] },
+    { name: 'Singapore Noodle', price: '$21.80', tags: ['gf', 'spicy'] },
+    { name: 'Rice Vermicelli With Roast Duck', price: '$22.80', tags: ['gfo'] },
+    { name: 'Stir Fried Beef Rice Noodle', price: '$21.80', tags: ['gfo'] },
+  ]},
+  { cat: 'chowmein', heading: 'Chow Mein', items: [
+    { name: 'Beef Chow Mein', price: '$21.80' },
+    { name: 'King Prawns Chow Mein', price: '$22.80' },
+    { name: 'Combination Chow Mein', price: '$22.80' },
+    { name: 'Seafood Chow Mein', price: '$23.80' },
+    { name: 'Chicken Chow Mein', price: '$21.80' },
+    { name: 'Mixed Vegetables Chow Mein', price: '$19.80' },
+  ]},
+  { cat: 'noodlesoup', heading: 'Noodle Soup', items: [
+    { name: 'King Prawns Noodle Soup', price: '$22.80' },
+    { name: 'Chicken Noodle Soup', price: '$21.80' },
+    { name: 'Combination Wonton Soup', price: '$22.80' },
+    { name: 'Combination Noodle Soup', price: '$21.80' },
+    { name: 'Beef Noodle Soup', price: '$21.80' },
+  ]},
+  { cat: 'laksa', heading: 'Laksa', items: [
+    { name: 'Mixed Vegetables Laksa', price: '$21.80', tags: ['spicy'] },
+    { name: 'Seafood Laksa', price: '$23.80', tags: ['spicy'] },
+    { name: 'Beef Laksa', price: '$21.80', tags: ['spicy'] },
+    { name: 'King Prawns Laksa', price: '$22.80', tags: ['spicy'] },
+    { name: 'Chicken Laksa', price: '$21.80', tags: ['spicy'] },
+    { name: 'Combination Laksa', price: '$21.80', tags: ['spicy'] },
+  ]},
+  { cat: 'rice', heading: 'Rice', items: [
+    { name: 'Combination Fried Rice', price: '$17.80', tags: ['gfo'] },
+    { name: 'Large Special Fried Rice', price: '$12.80', tags: ['gfo'] },
+    { name: 'Steamed Rice', price: '$3.50', tags: ['gf'] },
+    { name: 'Vegetarian Fried Rice', price: '$11.80', tags: ['gf', 'v'] },
+    { name: 'Duck Fried Rice', price: '$17.80', tags: ['gfo'] },
+    { name: 'Small Special Fried Rice', price: '$11.80', tags: ['gfo'] },
+  ]},
+  { cat: 'dumplings', heading: 'Dumplings & Buns', items: [
+    { name: 'Steamed BBQ Pork Buns', note: '2 pieces', price: '$10.80' },
+    { name: 'Vegetarian Dumplings', note: '12 pieces', price: '$17.80', tags: ['v'] },
+    { name: 'Steamed Custard Buns', note: '4 pieces', price: '$11.80' },
+    { name: 'Pork Dumplings', note: '12 pieces', price: '$17.80' },
+    { name: 'Chicken Dumplings', note: '12 pieces', price: '$17.80' },
+    { name: 'Steamed Prawn Dumplings', note: '8 pieces', price: '$17.80' },
+  ]},
+  { cat: 'veg', heading: 'Vegetables & Bean Curd', items: [
+    { name: 'Mixed Vegetables With Garlic Sauce', price: '$18.80', tags: ['gf', 'v'] },
+    { name: 'Baby Bok Choy With Garlic Sauce', price: '$18.80', tags: ['gf', 'v'] },
+    { name: 'Mixed Vegetables With Bean Curd', price: '$18.80' },
+    { name: 'Chinese Broccoli With Oyster Sauce', price: '$18.80', tags: ['v'] },
+    { name: 'Mixed Vegetables With Oyster Sauce', price: '$18.80', tags: ['v'] },
+    { name: 'Broccoli With Oyster Sauce', price: '$18.80', tags: ['v'] },
+    { name: 'Salt And Pepper Bean Curd', price: '$18.80' },
+    { name: 'Broccoli With Garlic Sauce', price: '$18.80', tags: ['gf', 'v'] },
+  ]},
+  { cat: 'special', heading: "Chef's Special", items: [
+    { name: 'Steamed Chicken With Chilli Sauce', price: '$21.80', tags: ['spicy'] },
+    { name: 'Sweet & Sour Pork', price: '$21.80' },
+    { name: 'Hainan Chicken', price: '$21.80', tags: ['spicy'] },
+    { name: 'Teriyaki Chicken', price: '$21.80' },
+    { name: 'Green Beans With Suimi Yacai', price: '$21.80', tags: ['spicy'] },
+  ]},
+  { cat: 'drinks', heading: 'Drinks 饮料', items: [
+    { name: 'Chinese Herbs Tea', price: '$5.00' },
+    { name: 'Lemon Ice Tea', price: '$6.00' },
+    { name: 'Coke', price: '$4.50' },
+    { name: 'Coke Zero', price: '$4.50' },
+    { name: 'Fanta', price: '$4.50' },
+    { name: 'Sprite', price: '$4.50' },
+    { name: 'Solo', price: '$4.50' },
+  ]},
+];
+
+const tagLabels = { gf: 'GF', gfo: 'GFO', v: 'Veg', spicy: '🌶' };
+const tagClasses = { gf: 'tag-gf', gfo: 'tag-gf', v: 'tag-v', spicy: 'tag-spicy' };
+
+function renderMenu(filterCat) {
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = '';
+  let first = true;
+  menuData.forEach(section => {
+    if (filterCat !== 'all' && section.cat !== filterCat) return;
+    const heading = document.createElement('div');
+    heading.className = 'menu-category-heading';
+    if (first) { heading.style.borderTop = 'none'; first = false; }
+    heading.textContent = section.heading;
+    grid.appendChild(heading);
+    section.items.forEach(item => {
+      const el = document.createElement('div');
+      el.className = 'menu-item';
+      const tagsHtml = item.tags ? `<div class="menu-item-tags">${item.tags.map(t => `<span class="tag ${tagClasses[t]}">${tagLabels[t]}</span>`).join('')}</div>` : '';
+      const noteHtml = item.note ? `<span style="color:rgba(255,255,255,0.3);font-size:0.75rem;display:block;margin-top:0.1rem;">${item.note}</span>` : '';
+      el.innerHTML = `<div class="menu-item-name">${item.name}${noteHtml}${tagsHtml}</div><div class="menu-item-price">${item.price}</div>`;
+      grid.appendChild(el);
+    });
+  });
+}
+
+renderMenu('all');
+
+document.getElementById('catFilter').addEventListener('click', e => {
+  const btn = e.target.closest('.cat-btn');
+  if (!btn) return;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(btn.dataset.cat);
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
